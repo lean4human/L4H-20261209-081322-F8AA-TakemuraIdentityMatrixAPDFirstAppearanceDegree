@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 2, the identity permutation has count two and the transposition has count zero. Both are included in the same domain.",
+      "clause": "identity-fixed-point-statistic",
+      "conclusion": "The filtered cardinality, interpreted as an integer, agrees with the paper's fixed-point statistic for every summand.",
+      "definitions": "Section 5.2.1 writes the trace of I_n P_σ as a sum of Kronecker deltas. Filtering the universal finite index set by σ i = i counts the unit contributions, and the cast gives the trace in ℤ.",
+      "dependencies": "Fin, Equiv.Perm and Finset supply the finite set and filter. The formula uses the trace identity from §5.2.1 and the natural-to-integer cast.",
+      "hypotheses": "The statistic is taken for the identity matrix. Its unit diagonal and zero off-diagonal entries justify the filter for every n admitted by the conjecture.",
+      "nonvacuity": "For each admitted n the identity permutation contributes a statistic equal to n. Its positive count is compatible with cancellation in the full signed sum.",
+      "quantifiers": "For each order n, the statistic is defined on every permutation of the n points. Relabeling the paper's points 1 through n as Fin n preserves every fixed point.",
+      "scope_and_credit": "Takemura derives the trace-to-count identity for I_n in §5.2.1 on p. 3. The frozen definition specializes that calculation to the matrix in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is outside the defining set of candidates. A permutation with no fixed points contributes zero at every positive exponent, including m = 1.",
+      "clause": "integer-signed-power-sum",
+      "conclusion": "At each relevant exponent the Lean sum equals the difference of the even-permutation and odd-permutation power sums, with the sign convention of the paper.",
+      "definitions": "The finite sum ranges over the full type Equiv.Perm (Fin n). Each term is the integer sign of σ multiplied by the m-th power of its integer fixed-point count.",
+      "dependencies": "The target imports Mathlib's permutation sign and finite ring sums, which provide parity signs and summation in ℤ.",
+      "hypotheses": "The frozen manuscript fixes the parity convention and the integer codomain. The identity statistic is the integer-valued input required by Definition 1.",
+      "nonvacuity": "For n = 2, the even identity contributes 2 at m = 1 and the odd transposition contributes zero, giving APD_1(I_2) = 2.",
+      "quantifiers": "Definition 1 uses every permutation and every positive integer exponent m. The operation accepts natural exponents and the proposition restricts the relevant ones by 1 ≤ m.",
+      "scope_and_credit": "The signed power sum is Takemura's Definition 1 on p. 2, with the sign convention in §3 on p. 1 and matrix notation in §4.1.1 on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the required exponent is one. For each admissible n, membership rules out the all-zero case to which Definition 2 assigns infinity.",
+      "clause": "positive-nonzero-exponent",
+      "conclusion": "The first component of IsLeast requires the proposed exponent to occur among the positive exponents with nonzero alternating power difference.",
+      "definitions": "Membership expands to 1 ≤ n − 1 and an integer alternating power difference unequal to zero at that exponent.",
+      "dependencies": "IsLeast membership encodes the finite case in Definition 2. The pinned proof obtains its nonzero witness from the positive factorial in resultValue.",
+      "hypotheses": "The paper's lower bound n ≥ 2 gives n − 1 ≥ 1 and identifies ordinary integer subtraction with the natural subtraction in the target.",
+      "nonvacuity": "The proposition asserts membership even when the input contains no separate existence hypothesis. The proof supplies that existence uniformly at n − 1.",
+      "quantifiers": "For each n satisfying 2 ≤ n the first component of IsLeast gives one prescribed member of the set, namely n − 1.",
+      "scope_and_credit": "This obligation is the attainment part of Takemura's Conjecture 1. The exact factorial computation belongs to Conjecture 2 and is used by the TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the interval of smaller positive exponents is empty and the attainment obligation still applies. Orders zero and one are outside the stated range.",
+      "clause": "uniform-minimum-degree",
+      "conclusion": "Each positive exponent with nonzero APD must be at least n − 1, equivalently APD_m vanishes for every integer m with 1 ≤ m < n − 1.",
+      "definitions": "The natural order on positive exponents is the integer order on the same positive integers. The lower bound is the stated number n − 1.",
+      "dependencies": "Mathlib's IsLeast bundles a membership proof and a lower-bound proof. The cited upstream result establishes the natural infimum of exactly this set.",
+      "hypotheses": "Every candidate exponent tested by the lower-bound component satisfies m ≥ 1 and has nonzero signed power sum at the fixed order n.",
+      "nonvacuity": "Combining the lower bound with membership pins down an actual first exponent, and the universally quantified order has admissible values such as n = 2 and n = 3.",
+      "quantifiers": "The outer universal quantifier covers every natural n of size at least two. For each such n the lower-bound component of IsLeast ranges over every member of the candidate set.",
+      "scope_and_credit": "The conjecture is Takemura's §5.4, p. 4, and the proof of this full universal formula is TrureTuring's fixed resultDegree declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0da9e6556d2e36601a2e80e396e8ad7f369253b12f48b3aa987debf2411fe303",
+  "repository": "lean4human/L4H-20261209-081322-F8AA-TakemuraIdentityMatrixAPDFirstAppearanceDegree",
+  "reviewer_operation": "site-review-nxDChZqfiRTx7dw6NRYcHF6TvRgV8HIchVpkffdXnBI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 on p. 4 quantifies over every order n ≥ 2 and prescribes the finite first appearance degree n − 1 for the identity-matrix statistic. Definitions 1–2 on p. 2 fix the integer signed power sum, the positive exponent range and the infinite-degree convention. Section 5.2.1 on p. 3 identifies the trace with the number of fixed points. The frozen definitions preserve these ingredients. IsLeast supplies the nonzero witness at n − 1 and proves that no smaller positive exponent has nonzero sum. The original conjecture and numerical evidence are Takemura's, and the uniform proof comes from the pinned TrureTuring resultDegree. The separately numbered value and circulant assertions have their own mathematical scope.",
+  "source_digest": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14",
+  "target_id": "proposition"
+}
