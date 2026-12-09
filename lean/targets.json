@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081322-F8AA-TakemuraIdentityMatrixAPDFirstAppearanceDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $I_n$ be the identity matrix of order $n$ and $S_n$ the symmetric group on $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, put $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$, where $P_\\sigma$ is the permutation matrix of $\\sigma$. For an integer $m\\ge 1$ define $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$. Prove that the least such $m$ for which $\\operatorname{APD}_m(I_n)\\ne 0$ is $n-1$.",
+          "title": "Takemura’s Conjecture 1 on the first appearance degree of the identity matrix",
+          "value": "For each symmetric group on n ≥ 2 points, the formula identifies the first positive power at which the power sums of the fixed-point counts over even and odd permutations differ."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，记 $I_n$ 为 $n$ 阶单位矩阵，$S_n$ 为 $\\{1,\\ldots,n\\}$ 上的对称群。对 $\\sigma\\in S_n$，记 $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$，其中 $P_\\sigma$ 是 $\\sigma$ 的置换矩阵。对整数 $m\\ge 1$，定义 $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$。证明使 $\\operatorname{APD}_m(I_n)\\ne 0$ 的最小正整数 $m$ 等于 $n-1$。",
+          "title": "Takemura 关于单位矩阵交错幂差首次出现次数的猜想 1",
+          "value": "该公式对每个 n ≥ 2 统一确定了偶置换与奇置换的不动点数的幂和首次不同的正整数次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenichi Takemura"
+        ],
+        "locator": "Conjecture 1, §5.4, p. 4. Definitions 1–2, p. 2, define alternating power difference and first appearance degree. Section 5.2.1, p. 3, identifies the identity-matrix statistic with the fixed-point count.",
+        "path": "README.md",
+        "prior_credit": "Takemura proposed the formula and reported numerical verification for 2 ≤ n ≤ 10. TrureTuring proved the conjecture for all n ≥ 2 in D5.S3.ArithSums.TakemuraFixedPointAlternatingPowerDifference.resultDegree at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "d47245505744a5d0c1a5d5a73aca137901c038c6",
+        "sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14"
+      },
+      "state": "preparing",
+      "target_digest": "982655bd81141c0f5a4577647470c8a30a623a35454239c4fd7e795cb7e64439"
+    }
+  }
 }
