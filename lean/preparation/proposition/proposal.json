@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $\\sigma\\in S_n$, put $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$, where $P_\\sigma$ is the permutation matrix of $\\sigma$.",
+      "id": "identity-fixed-point-statistic",
+      "lean_fragment": "def takemuraFixedPointCount {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => σ i = i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m\\ge 1$ define $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$.",
+      "id": "integer-signed-power-sum",
+      "lean_fragment": "def takemuraFixedPointAPD (n m : ℕ) : ℤ :=\n  ∑ σ : Equiv.Perm (Fin n), (Equiv.Perm.sign σ : ℤ) * takemuraFixedPointCount σ ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least such $m$ for which $\\operatorname{APD}_m(I_n)\\ne 0$ is $n-1$.",
+      "id": "positive-nonzero-exponent",
+      "lean_fragment": "IsLeast {m : ℕ | 1 ≤ m ∧ takemuraFixedPointAPD n m ≠ 0} (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $I_n$ be the identity matrix of order $n$ and $S_n$ the symmetric group on $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, put $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$, where $P_\\sigma$ is the permutation matrix of $\\sigma$. For an integer $m\\ge 1$ define $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$. Prove that the least such $m$ for which $\\operatorname{APD}_m(I_n)\\ne 0$ is $n-1$.",
+      "id": "uniform-minimum-degree",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n →\n    IsLeast {m : ℕ | 1 ≤ m ∧ takemuraFixedPointAPD n m ≠ 0} (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d47245505744a5d0c1a5d5a73aca137901c038c6",
+  "reading": {
+    "en": {
+      "contribution": "For every n at least two, the frozen target places the first nonzero difference at n − 1. It includes both the nonzero value at that exponent and vanishing at smaller positive exponents.",
+      "credit": "Kenichi Takemura proposed Conjecture 1 in arXiv:2512.18169v1 (2025) and reported numerical checks through order ten. The fixed TrureTuring declaration resultDegree gives a uniform proof.",
+      "motivation": "Alternating power differences compare the power sums of the fixed-point counts over even and odd permutations of the same n-point set.",
+      "statement": "For each integer $n\\ge 2$, let $I_n$ be the identity matrix of order $n$ and $S_n$ the symmetric group on $\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, put $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$, where $P_\\sigma$ is the permutation matrix of $\\sigma$. For an integer $m\\ge 1$ define $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$. Prove that the least such $m$ for which $\\operatorname{APD}_m(I_n)\\ne 0$ is $n-1$.",
+      "title": "Takemura’s Conjecture 1 on the first appearance degree of the identity matrix"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个 n ≥ 2 指定首次非零指数为 n − 1，同时要求该指数处非零，并且所有更小正指数处的交错幂差均为零。",
+      "credit": "Kenichi Takemura 在 2025 年的 arXiv:2512.18169v1 第 5.4 节提出猜想 1，报告数值检验至 n = 10。固定版本的 TrureTuring 声明 resultDegree 给出全范围证明。",
+      "motivation": "单位矩阵对应的交错幂差比较同一个置换群中偶置换与奇置换的不动点数幂和。",
+      "statement": "对每个整数 $n\\ge 2$，记 $I_n$ 为 $n$ 阶单位矩阵，$S_n$ 为 $\\{1,\\ldots,n\\}$ 上的对称群。对 $\\sigma\\in S_n$，记 $\\operatorname{fix}(\\sigma)=\\operatorname{tr}(I_nP_\\sigma)=\\#\\{i:\\sigma(i)=i\\}$，其中 $P_\\sigma$ 是 $\\sigma$ 的置换矩阵。对整数 $m\\ge 1$，定义 $\\operatorname{APD}_m(I_n)=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\operatorname{fix}(\\sigma)^m$。证明使 $\\operatorname{APD}_m(I_n)\\ne 0$ 的最小正整数 $m$ 等于 $n-1$。",
+      "title": "Takemura 关于单位矩阵交错幂差首次出现次数的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081322-F8AA-TakemuraIdentityMatrixAPDFirstAppearanceDegree",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the claimed first exponent is one and the lower interval is empty. Exponent zero is excluded. If all positive powers vanished, the paper's infinite-degree convention would make the required finite equality fail, and the Lean membership obligation would fail.",
+    "correspondence": {
+      "conclusion": "The least positive exponent with nonzero APD is n − 1 for every allowed order. The Lean IsLeast gives both attainment and the lower bound.",
+      "correspondence": "The shift that sends i in Fin n to i + 1 identifies the permutation groups and preserves signs and fixed points. Using IsLeast on positive exponents with nonzero sum then recovers the exact finite-degree assertion.",
+      "definitions": "Equiv.Perm (Fin n) models S_n. The integer trace of the identity times a permutation matrix equals the filtered cardinality, and APD is the finite parity-signed sum of its integer powers.",
+      "hypotheses": "Order n is an integer with n ≥ 2, encoded as a natural with 2 ≤ n. The exponent belongs to the defining set only if it is at least one and the APD is nonzero.",
+      "reviewer": "site-review-nxDChZqfiRTx7dw6NRYcHF6TvRgV8HIchVpkffdXnBI",
+      "scope": "This is the degree formula for I_n in Conjecture 1. Conjecture 3 repeats it inside a circulant comparison. Conjecture 2 gives the separate exact APD value at n − 1.",
+      "source_statement": "Kenichi Takemura, arXiv:2512.18169v1, §5.4 Conjecture 1, p. 4. Definitions 1–2 and §4.1 are on p. 2 and the fixed-point specialization is in §5.2.1 on p. 3."
+    },
+    "dependencies": "The frozen statement uses Mathlib's permutation signs, finite integer sums and natural-number order. The separate proof adapter cites the fixed TrureTuring degree theorem and the natural-number infimum lemmas.",
+    "domains": "Order and exponent are naturals restricted by 2 ≤ n and 1 ≤ m. The symmetric group acts on Fin n, and the count, sign and sum are interpreted in ℤ.",
+    "nonvacuity": "The minimality claim entails a genuine nonzero term in the sequence at the prescribed exponent. At n = 2 the two permutations directly give APD_1(I_2) = 2.",
+    "preparer": "site-publication-d47245505744a5d0c1a5d5a73aca137901c038c6",
+    "reviewer": "site-review-nxDChZqfiRTx7dw6NRYcHF6TvRgV8HIchVpkffdXnBI",
+    "source_sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14",
+    "target_digest": "982655bd81141c0f5a4577647470c8a30a623a35454239c4fd7e795cb7e64439"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenichi Takemura"
+    ],
+    "locator": "Conjecture 1, §5.4, p. 4. Definitions 1–2, p. 2, define alternating power difference and first appearance degree. Section 5.2.1, p. 3, identifies the identity-matrix statistic with the fixed-point count.",
+    "path": "README.md",
+    "prior_credit": "Takemura proposed the formula and reported numerical verification for 2 ≤ n ≤ 10. TrureTuring proved the conjecture for all n ≥ 2 in D5.S3.ArithSums.TakemuraFixedPointAlternatingPowerDifference.resultDegree at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "d47245505744a5d0c1a5d5a73aca137901c038c6",
+    "sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14"
+  },
+  "source_digest": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14",
+  "sources": {
+    "README.md": {
+      "sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Sign\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Order.Lattice.Nat\n\nopen scoped BigOperators\n\n/-- The identity-matrix statistic counts the fixed points of a permutation. -/\ndef takemuraFixedPointCount {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => σ i = i)).card\n\n/-- The signed sum of powers of the fixed-point count over the symmetric group. -/\ndef takemuraFixedPointAPD (n m : ℕ) : ℤ :=\n  ∑ σ : Equiv.Perm (Fin n), (Equiv.Perm.sign σ : ℤ) * takemuraFixedPointCount σ ^ m\n\n/-- Takemura's Conjecture 1, arXiv:2512.18169v1, §5.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    IsLeast {m : ℕ | 1 ≤ m ∧ takemuraFixedPointAPD n m ≠ 0} (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "982655bd81141c0f5a4577647470c8a30a623a35454239c4fd7e795cb7e64439"
+  },
+  "target_id": "proposition"
+}
