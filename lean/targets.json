@@ -24,6 +24,30 @@
           "value": "该公式对每个 n ≥ 2 统一确定了偶置换与奇置换的不动点数的幂和首次不同的正整数次数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the claimed first exponent is one and the lower interval is empty. Exponent zero is excluded. If all positive powers vanished, the paper's infinite-degree convention would make the required finite equality fail, and the Lean membership obligation would fail.",
+        "correspondence": {
+          "conclusion": "The least positive exponent with nonzero APD is n − 1 for every allowed order. The Lean IsLeast gives both attainment and the lower bound.",
+          "correspondence": "The shift that sends i in Fin n to i + 1 identifies the permutation groups and preserves signs and fixed points. Using IsLeast on positive exponents with nonzero sum then recovers the exact finite-degree assertion.",
+          "definitions": "Equiv.Perm (Fin n) models S_n. The integer trace of the identity times a permutation matrix equals the filtered cardinality, and APD is the finite parity-signed sum of its integer powers.",
+          "hypotheses": "Order n is an integer with n ≥ 2, encoded as a natural with 2 ≤ n. The exponent belongs to the defining set only if it is at least one and the APD is nonzero.",
+          "reviewer": "site-review-nxDChZqfiRTx7dw6NRYcHF6TvRgV8HIchVpkffdXnBI",
+          "scope": "This is the degree formula for I_n in Conjecture 1. Conjecture 3 repeats it inside a circulant comparison. Conjecture 2 gives the separate exact APD value at n − 1.",
+          "source_statement": "Kenichi Takemura, arXiv:2512.18169v1, §5.4 Conjecture 1, p. 4. Definitions 1–2 and §4.1 are on p. 2 and the fixed-point specialization is in §5.2.1 on p. 3."
+        },
+        "dependencies": "The frozen statement uses Mathlib's permutation signs, finite integer sums and natural-number order. The separate proof adapter cites the fixed TrureTuring degree theorem and the natural-number infimum lemmas.",
+        "domains": "Order and exponent are naturals restricted by 2 ≤ n and 1 ≤ m. The symmetric group acts on Fin n, and the count, sign and sum are interpreted in ℤ.",
+        "evidence": {
+          "audit_sha256": "166c1a36e640dcdb005e09bc41d598cce79fb3c8a15cb9ca3a8f2f6984c21f42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0da9e6556d2e36601a2e80e396e8ad7f369253b12f48b3aa987debf2411fe303"
+        },
+        "nonvacuity": "The minimality claim entails a genuine nonzero term in the sequence at the prescribed exponent. At n = 2 the two permutations directly give APD_1(I_2) = 2.",
+        "preparer": "site-publication-d47245505744a5d0c1a5d5a73aca137901c038c6",
+        "reviewer": "site-review-nxDChZqfiRTx7dw6NRYcHF6TvRgV8HIchVpkffdXnBI",
+        "source_sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14",
+        "target_digest": "982655bd81141c0f5a4577647470c8a30a623a35454239c4fd7e795cb7e64439"
+      },
       "source": {
         "authors": [
           "Kenichi Takemura"
@@ -34,7 +58,7 @@
         "revision": "d47245505744a5d0c1a5d5a73aca137901c038c6",
         "sha256": "783918d4e6e4c7e7aa5537b90c52b0b0f3a3da55c47f553e1adbec3469bd8c14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "982655bd81141c0f5a4577647470c8a30a623a35454239c4fd7e795cb7e64439"
     }
   }
